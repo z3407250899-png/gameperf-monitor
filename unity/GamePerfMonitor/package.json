@@ -1,0 +1,17 @@
+{
+  "name": "com.gameperf.monitor",
+  "version": "1.0.0",
+  "displayName": "GamePerf Monitor",
+  "description": "Runtime performance capture for GamePerf: writes gameperf.capture/1 JSONL (session/frame/event/net) with zero managed allocation on the per-frame path.",
+  "unity": "2021.3",
+  "keywords": [
+    "performance",
+    "profiling",
+    "capture",
+    "jsonl"
+  ],
+  "author": {
+    "name": "GamePerf"
+  },
+  "dependencies": {}
+}

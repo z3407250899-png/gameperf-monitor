@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: 测试 (${{ matrix.os }} / py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 单元测试与真值回归
+        working-directory: analyzer
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: 端到端冒烟（生成合成采集 → 出三种产物）
+        run: python perf.py demo -o ci-out --duration 30
+
+      - name: 产物是否完整
+        shell: bash
+        run: |
+          for f in report.json report.md dashboard.html demo_capture.jsonl; do
+            test -s "ci-out/$f" || { echo "缺少 $f"; exit 1; }
+          done
+          echo "三种产物齐全"

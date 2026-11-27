@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GamePerf Monitor · 性能分析面板</title>
+<style>__GP_STYLES__</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">G</span>
+      <div class="brand-txt">
+        <div class="brand-name">GamePerf Monitor</div>
+        <div class="brand-sub" id="topFile">报告</div>
+      </div>
+    </div>
+    <div class="chips" id="topChips"></div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card hero">
+    <div class="score-wrap" id="scoreWrap"></div>
+    <div class="verdict" id="verdictWrap"></div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="card-hd">
+      <h2>帧耗时时间轴</h2>
+      <div class="hd-tools">
+        <label class="sel-label" for="metricSel">指标</label>
+        <select id="metricSel"></select>
+      </div>
+    </div>
+    <div class="chart" id="tlChart"></div>
+    <div class="legend" id="tlLegend"></div>
+    <div class="chart-foot" id="tlFoot"></div>
+  </section>
+
+  <section class="card" id="netCard">
+    <div class="card-hd">
+      <h2>网络质量</h2>
+      <div class="hd-tools" id="netStats"></div>
+    </div>
+    <div class="chart" id="netChart"></div>
+    <div class="chart chart-sm" id="netLossChart"></div>
+    <div class="chart-foot" id="netFoot"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-hd">
+      <h2>问题列表 <span class="muted" id="findCount"></span></h2>
+      <div class="hd-tools wrap" id="catFilters"></div>
+    </div>
+    <div id="findings"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-hd"><h2>归因分布</h2></div>
+    <div id="attribution"></div>
+  </section>
+
+  <div class="two-col">
+    <section class="card">
+      <div class="card-hd"><h2>复现路径</h2></div>
+      <ol class="steps" id="repro"></ol>
+    </section>
+    <section class="card">
+      <div class="card-hd"><h2>数据局限与输入告警</h2></div>
+      <div id="limits"></div>
+    </section>
+  </div>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script>window.GP_REPORT = __GP_REPORT_JSON__;</script>
+<script>__GP_APP_JS__</script>
+</body>
+</html>
