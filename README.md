@@ -11,8 +11,6 @@ Unity 采集(JSONL)  ─┐
 
 ---
 
-![可视化面板]()
-
 > ⚠️ **使用须知**：本项目是游戏性能调试工具，请仅对自己拥有或已获授权调试的游戏使用。
 > 若被用于外挂、绕过反作弊、越权访问等违法用途，**全部后果由实施者自负，作者与贡献者不承担任何责任**。
 > 软件按"现状"提供、不附带任何担保。完整说明见 [NOTICE.md](NOTICE.md)。
@@ -154,7 +152,6 @@ gameperf/
 ├── LICENSE  NOTICE.md  CHANGELOG.md
 ├── .github/workflows/ci.yml    # 每次 push 跑 74 个测试 + 端到端冒烟
 ├── docs/
-│   ├── screenshot.png          # 面板截图
 │   ├── CAPTURE_FORMAT.md       # 采集格式契约（引擎无关）
 │   ├── ARCHITECTURE.md         # 模块与算法说明
 │   ├── RULES.md                # 15 条规则的触发条件与证据口径
